@@ -1,0 +1,4 @@
+interface:
+  display_name: "Figgo Routing"
+  short_description: "Build pickup and delivery route optimization tools"
+  default_prompt: "Use $figgo-routing to build a route optimization tool for two drivers and five fictional deliveries."

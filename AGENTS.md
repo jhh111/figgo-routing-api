@@ -1,0 +1,1 @@
+For delivery planning in this repository use [the Figgo Routing skill](skills/figgo-routing/SKILL.md). Start with the fictional preview. Keep credentials and customer data out of examples, logs and pull requests. Run `node --test` for offline checks. Run `node skills/figgo-routing/scripts/preview.mjs` to verify the public example when network access is available.

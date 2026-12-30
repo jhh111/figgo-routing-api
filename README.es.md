@@ -1,0 +1,50 @@
+# Figgo Routing API para optimizar rutas de reparto
+
+[English](README.md) · [Probar el simulador](https://routing.figgoapp.com/?src=github&split=60#playground) · [Documentación](https://routing.figgoapp.com/developers.html?lang=es) · [OpenAPI](https://routing.figgoapp.com/openapi.json)
+
+Figgo Routing distribuye pedidos entre conductores y ordena las recolecciones y entregas. Envías coordenadas, horarios y límites de carga. Recibes la secuencia de paradas por conductor, la distancia estimada y una revisión de los horarios. Puedes integrar el servicio en un ERP o crear una herramienta para planear el reparto de una tienda.
+
+## Prueba cinco pedidos sin crear una cuenta
+
+Usa Node.js 22 o posterior. El ejemplo envía puntos ficticios al servidor MCP de Figgo. No requiere instalar paquetes, registrar un correo ni agregar una tarjeta.
+
+```sh
+git clone https://github.com/jhh111/figgo-routing-api.git
+cd figgo-routing-api
+node skills/figgo-routing/scripts/preview.mjs
+```
+
+Si prefieres Python 3.10 o posterior, ejecuta `python3 examples/preview.py` desde la misma carpeta.
+
+| Conductor | Reparto | Recorrido | Distancia en línea recta |
+| --- | ---: | --- | ---: |
+| A | 60 % | Recoge el pedido 1 y entrega 1, 2 y 3 | 3.336 km |
+| B | 40 % | Entrega 5 y 4 | 1.112 km |
+
+Son cinco pedidos y seis visitas. La recolección y la entrega del primer pedido corresponden al mismo conductor y cuentan como un solo pedido. Consulta los [datos de entrada](skills/figgo-routing/scripts/plan.json) y la [respuesta completa](examples/result.json).
+
+## Crea una herramienta con Codex o Claude Code
+
+Abre el repositorio en tu editor e inicia una sesión. Puedes pedirle lo siguiente al agente.
+
+> Crea una herramienta para optimizar rutas de reparto. Usa cinco pedidos ficticios y dos conductores. Quiero cambiar el porcentaje de cada conductor, ver sus paradas en orden y comprobar que cada pedido se entregue una sola vez.
+
+Para usar la [habilidad de Figgo](skills/figgo-routing/SKILL.md) en otro proyecto, copia la carpeta completa `skills/figgo-routing` dentro de `.agents/skills/` para Codex o `.claude/skills/` para Claude Code. Inicia otra sesión. También puedes [conectar el servidor MCP](README.md#build-a-tool-with-codex-or-claude-code).
+
+## Elige cómo planear el reparto
+
+- **Solo cantidades.** Con `balance_workload` puedes distribuir hasta 5,000 pedidos entre 50 conductores con porcentajes o límites. No envíes datos personales.
+- **Prueba sin clave.** Con `preview_routes` puedes ordenar hasta diez pedidos ficticios con uno o dos conductores. Los números corresponden a la posición de cada pedido en la lista, a partir del 1.
+- **API con cuenta.** Usa `POST /api/routing/v1/optimize` para incluir ventanas de entrega, turnos, tiempos de servicio, capacidad o pedidos que ya lleva un conductor. El límite gratuito es de 100 pedidos por cálculo. Una clave ordinaria con saldo prepagado permite hasta 5,000 pedidos por cálculo. La API admite hasta 100 conductores.
+
+Las distancias son en línea recta por defecto. Si necesitas tiempos por carretera, envía tu propia matriz de distancias y tiempos para un máximo de 200 puntos distintos. Figgo no convierte direcciones a coordenadas, consulta tráfico en vivo ni envía instrucciones a los conductores. Revisa el plan antes de salir.
+
+## Acceso gratuito y límites
+
+El titular verifica su correo en [Mi cuenta](https://routing.figgoapp.com/?src=github#account). Para conectar un agente con acceso exclusivo a los créditos gratuitos, sigue la [guía de autorización](https://routing.figgoapp.com/guide.md#agent-onboarding). Guarda la clave en `FIGGO_KEY` en el servidor. Nunca la pegues en un chat ni la subas al repositorio.
+
+Ejecuta `node skills/figgo-routing/scripts/quote.mjs` para revisar la viabilidad y el consumo previsto sin descontar créditos. La cotización no genera rutas. Cada cuenta incluye 500 créditos al mes según el calendario UTC. En el cálculo estándar, cada pedido usa un crédito. Si la solicitud falla por conexión, repite el mismo contenido con el mismo `Idempotency-Key`. Para un plan distinto usa otro identificador.
+
+Si recibes HTTP 402, detente. Revisa `details.action` para saber si debes reducir el lote o consultar al titular. No hagas compras automáticas. Si recibes 429, espera los segundos indicados en `Retry-After`.
+
+Usa datos ficticios en los ejemplos. La API beta admite datos ficticios o debidamente disociados. Revisa los [términos](https://routing.figgoapp.com/terms.html), el [aviso de privacidad](https://routing.figgoapp.com/privacy.html) y los [clientes para Node.js y Python](https://github.com/jhh111/figgo-routing-sdk).

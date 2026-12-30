@@ -1,0 +1,13 @@
+# Figgo Routing API
+
+> Delivery route optimization, order allocation and pickup-before-delivery sequencing from coordinates. Straight-line estimates by default. For road estimates supply a directed matrix. No geocoding, live traffic or dispatch.
+
+- [Build a tool with Codex or Claude Code](https://github.com/jhh111/figgo-routing-api/blob/main/skills/figgo-routing/SKILL.md)
+- [Five fictional orders with a 60/40 split](https://github.com/jhh111/figgo-routing-api/blob/main/skills/figgo-routing/scripts/plan.json)
+- [Expected sample response](https://github.com/jhh111/figgo-routing-api/blob/main/examples/result.json)
+- [Optimización de rutas de reparto en español](https://github.com/jhh111/figgo-routing-api/blob/main/README.es.md)
+- [API contract](https://routing.figgoapp.com/openapi.json)
+- [Owner approval, retries and usage](https://routing.figgoapp.com/guide.md)
+- [MCP and SDK documentation](https://routing.figgoapp.com/developers.html)
+
+Use https://routing.figgoapp.com/mcp for keyless preview_routes with fictional coordinates only or balance_workload with counts only. Keep account credentials server-side. Stop on HTTP 402. Respect Retry-After. No automatic purchases.

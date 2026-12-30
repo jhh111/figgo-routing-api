@@ -1,0 +1,13 @@
+{
+  "drivers": [
+    {"id": "A", "percent": 60, "start": {"lat": 19.00, "lng": -98.00}},
+    {"id": "B", "percent": 40, "start": {"lat": 19.05, "lng": -98.00}}
+  ],
+  "orders": [
+    {"id": "1", "pickup": {"lat": 19.00, "lng": -98.00}, "delivery": {"lat": 19.01, "lng": -98.00}},
+    {"id": "2", "delivery": {"lat": 19.02, "lng": -98.00}},
+    {"id": "3", "delivery": {"lat": 19.03, "lng": -98.00}},
+    {"id": "4", "delivery": {"lat": 19.04, "lng": -98.00}},
+    {"id": "5", "delivery": {"lat": 19.05, "lng": -98.00}}
+  ]
+}
