@@ -96,7 +96,11 @@ export async function previewFictional(plan = sample) {
   return checkPreview(input, result.structuredContent);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+if (
+  process.argv[1] &&
+  process.argv[1] !== '-' &&
+  import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
+) {
   const output = await previewFictional();
   assert.deepEqual(
     output.routes.map((r) => r.orders),

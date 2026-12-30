@@ -44,6 +44,10 @@ export async function quoteFictional(plan, requestId, key = process.env.FIGGO_KE
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+if (
+  process.argv[1] &&
+  process.argv[1] !== '-' &&
+  import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
+) {
   console.log(await quoteFictional(sample, randomUUID()));
 }

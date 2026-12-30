@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
@@ -121,4 +122,18 @@ test('The two published splits cover all five orders and compare the longest rou
     rows.map((row) => row.longestKm),
     [3.336, 2.224],
   );
+});
+
+test('An agent can import the clients from a Node stdin script without running either CLI', () => {
+  const output = execFileSync(process.execPath, ['--input-type=module', '-'], {
+    input: `
+      globalThis.fetch = () => { throw new Error('Unexpected request on import') };
+      const {sample} = await import('./skills/figgo-routing/scripts/preview.mjs');
+      const {quoteFictional} = await import('./skills/figgo-routing/scripts/quote.mjs');
+      console.log(sample.orders.length, typeof quoteFictional);
+    `,
+    encoding: 'utf8',
+    env: {},
+  });
+  assert.equal(output.trim(), '5 function');
 });
