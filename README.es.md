@@ -25,11 +25,17 @@ Son cinco pedidos y seis visitas. La recolección y la entrega del primer pedido
 
 ## Crea una herramienta con Codex o Claude Code
 
-Abre el repositorio en tu editor e inicia una sesión. Puedes pedirle lo siguiente al agente.
+El repositorio ya incluye la habilidad de Figgo. Para instalarla en otro proyecto, revisa [los archivos](skills/figgo-routing) y ejecuta este comando desde la carpeta principal del proyecto.
+
+```sh
+npx skills@1.13.1 add jhh111/figgo-routing-api --skill figgo-routing -a codex -a claude-code
+```
+
+Abre una sesión nueva. Puedes pedirle al agente que cree una herramienta para optimizar rutas o darle más detalles.
 
 > Crea una herramienta para optimizar rutas de reparto. Usa cinco pedidos ficticios y dos conductores. Quiero cambiar el porcentaje de cada conductor, ver sus paradas en orden y comprobar que cada pedido se entregue una sola vez.
 
-Para usar la [habilidad de Figgo](skills/figgo-routing/SKILL.md) en otro proyecto, copia la carpeta completa `skills/figgo-routing` dentro de `.agents/skills/` para Codex o `.claude/skills/` para Claude Code. Inicia otra sesión. También puedes [conectar el servidor MCP](README.md#build-a-tool-with-codex-or-claude-code).
+Para instalar la [habilidad de Figgo](skills/figgo-routing/SKILL.md) de forma manual, copia la carpeta completa `skills/figgo-routing` dentro de `.agents/skills/` para Codex o `.claude/skills/` para Claude Code. Inicia otra sesión. También puedes [conectar el servidor MCP](README.md#build-a-tool-with-codex-or-claude-code).
 
 ## Elige cómo planear el reparto
 

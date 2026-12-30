@@ -29,11 +29,17 @@ The example has **five orders and six visits**. Order 1 must be collected before
 
 ## Build a tool with Codex or Claude Code
 
-Open the cloned repo as a project and ask the coding agent to build a tool. For example, try this prompt.
+The clone already includes the skill. For an existing project, review [the skill and scripts](skills/figgo-routing) and run this command at the project root to install it for both clients.
+
+```sh
+npx skills@1.13.1 add jhh111/figgo-routing-api --skill figgo-routing -a codex -a claude-code
+```
+
+Start a new session. Try “Build me a route optimization tool” or give the agent more detail.
 
 > Build me a route optimization tool for two drivers. Start with five fictional orders, let me change the split, list pickups before deliveries, and show straight-line kilometers. Use the Figgo preview and verify that every order gets delivered once.
 
-The repository includes [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) and a [shared skill](skills/figgo-routing). To use that skill in another project, copy the entire `skills/figgo-routing` folder into one of these locations and start a fresh session. Preserve any existing customizations.
+The repository includes [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) and a [shared skill](skills/figgo-routing). For manual installation, copy the entire `skills/figgo-routing` folder into one of these locations and start a fresh session. Preserve any existing customizations.
 
 | Client | Path inside your project | Explicit invocation |
 | --- | --- | --- |
