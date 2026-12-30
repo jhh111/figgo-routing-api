@@ -1,0 +1,52 @@
+[
+  {
+    "split": "60/40",
+    "drivers": [
+      {
+        "orders": 3,
+        "distanceKm": 3.336,
+        "stops": [
+          "pickup 1",
+          "delivery 1",
+          "delivery 2",
+          "delivery 3"
+        ]
+      },
+      {
+        "orders": 2,
+        "distanceKm": 1.112,
+        "stops": [
+          "delivery 5",
+          "delivery 4"
+        ]
+      }
+    ],
+    "longestKm": 3.336,
+    "totalKm": 4.448
+  },
+  {
+    "split": "40/60",
+    "drivers": [
+      {
+        "orders": 2,
+        "distanceKm": 2.224,
+        "stops": [
+          "pickup 1",
+          "delivery 1",
+          "delivery 2"
+        ]
+      },
+      {
+        "orders": 3,
+        "distanceKm": 2.224,
+        "stops": [
+          "delivery 5",
+          "delivery 4",
+          "delivery 3"
+        ]
+      }
+    ],
+    "longestKm": 2.224,
+    "totalKm": 4.448
+  }
+]

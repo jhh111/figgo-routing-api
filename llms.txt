@@ -2,6 +2,10 @@
 
 > Delivery route optimization, order allocation and pickup-before-delivery sequencing from coordinates. Straight-line estimates by default. For road estimates supply a directed matrix. No geocoding, live traffic or dispatch.
 
+- [Route optimization with MCP](https://routing.figgoapp.com/route-optimization-mcp)
+- [Optimización de rutas con MCP](https://routing.figgoapp.com/optimizacion-de-rutas-mcp)
+- [60/40 vs 40/60, same five orders](https://github.com/jhh111/figgo-routing-api/blob/main/examples/comparison.json)
+
 - [Build a tool with Codex or Claude Code](https://github.com/jhh111/figgo-routing-api/blob/main/skills/figgo-routing/SKILL.md)
 - [Five fictional orders with a 60/40 split](https://github.com/jhh111/figgo-routing-api/blob/main/skills/figgo-routing/scripts/plan.json)
 - [Expected sample response](https://github.com/jhh111/figgo-routing-api/blob/main/examples/result.json)

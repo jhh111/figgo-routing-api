@@ -23,6 +23,19 @@ Si prefieres Python 3.10 o posterior, ejecuta `python3 examples/preview.py` desd
 
 Son cinco pedidos y seis visitas. La recolección y la entrega del primer pedido corresponden al mismo conductor y cuentan como un solo pedido. Consulta los [datos de entrada](skills/figgo-routing/scripts/plan.json) y la [respuesta completa](examples/result.json).
 
+## ¿Cómo reduzco la ruta más larga de dos conductores?
+
+Ejecuta `node examples/compare.mjs` para llamar dos veces a `preview_routes`. Se mantienen los cinco pedidos y los puntos de salida. Solo cambia el porcentaje asignado a cada conductor.
+
+| Reparto A / B | A | B | Ruta más larga | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 60/40 (3 y 2 pedidos) | 3.336 km | 1.112 km | 3.336 km | 4.448 km |
+| 40/60 (2 y 3 pedidos) | 2.224 km | 2.224 km | 2.224 km | 4.448 km |
+
+Ahora B entrega el pedido 3 después del 5 y el 4. La ruta más larga se acorta 1.112 km aunque la distancia total sigue igual. Los puntos ficticios están sobre el mismo meridiano y las distancias se miden en línea recta. Los tiempos por calle, la duración de cada parada y el regreso a la base pueden cambiar la decisión.
+
+[Ejemplo en Node.js](examples/compare.mjs) · [Ambas secuencias en JSON](examples/comparison.json) · [Optimización de rutas con MCP, Codex y Claude Code](https://routing.figgoapp.com/optimizacion-de-rutas-mcp)
+
 ## Crea una herramienta con Codex o Claude Code
 
 El repositorio ya incluye la habilidad de Figgo. Para instalarla en otro proyecto, revisa [los archivos](skills/figgo-routing) y ejecuta este comando desde la carpeta principal del proyecto.

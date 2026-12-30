@@ -20,3 +20,5 @@ jobs:
         run: |
           node skills/figgo-routing/scripts/preview.mjs
           python3 examples/preview.py
+          node examples/compare.mjs > "$RUNNER_TEMP/comparison.json"
+          diff -u examples/comparison.json "$RUNNER_TEMP/comparison.json"
