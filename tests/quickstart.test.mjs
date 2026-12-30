@@ -92,3 +92,33 @@ test('The quote client always asks for a free estimate and stops on an unexpecte
   );
   assert.equal(calls, 3);
 });
+
+test('The two published splits cover all five orders and compare the longest route', () => {
+  const rows = JSON.parse(readFileSync(new URL('../examples/comparison.json', import.meta.url)));
+  assert.deepEqual(
+    rows.map((row) => row.split),
+    ['60/40', '40/60'],
+  );
+  for (const { split, drivers, longestKm, totalKm } of rows) {
+    assert.deepEqual(
+      drivers.map((d) => d.orders),
+      split.split('/').map((n) => Number(n) / 20),
+    );
+    const routes = drivers.map(({ stops, ...route }, index) => ({
+      ...route,
+      driver: String(index + 1),
+      visits: stops.map((stop) => {
+        const [kind, order] = stop.split(' ');
+        return { kind, order };
+      }),
+    }));
+    checkPreview(previewInput(sample), { model: result.model, routes });
+    assert.equal(longestKm, Math.max(...drivers.map((d) => d.distanceKm)));
+    assert.equal(totalKm, Number(drivers.reduce((km, d) => km + d.distanceKm, 0).toFixed(3)));
+    assert.equal(totalKm, result.distanceKm);
+  }
+  assert.deepEqual(
+    rows.map((row) => row.longestKm),
+    [3.336, 2.224],
+  );
+});

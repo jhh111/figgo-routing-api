@@ -27,6 +27,19 @@ For Python, run `python3 examples/preview.py` from the same directory.
 
 The example has **five orders and six visits**. Order 1 must be collected before delivery by the same driver. The preview identifies orders and drivers by their position starting at 1. Its 4.448 km total uses straight lines. The full API accepts a caller-supplied road matrix. Figgo does not geocode addresses, supply live traffic, navigate or dispatch.
 
+## Which driver split gives the shorter longest route?
+
+Run `node examples/compare.mjs` to call `preview_routes` twice with the same five orders and starting points. Only the percentage split changes.
+
+| Orders for A / B | A | B | Longest route | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 60/40 (3 and 2) | 3.336 km | 1.112 km | 3.336 km | 4.448 km |
+| 40/60 (2 and 3) | 2.224 km | 2.224 km | 2.224 km | 4.448 km |
+
+Driver B now delivers order 3 after orders 5 and 4. The longest route drops by 1.112 km even though the fleet total stays the same. This is a straight-line example with fictional points along one longitude. Driving times, service duration and return trips can change the decision.
+
+[Run the comparison](examples/compare.mjs) · [Both stop sequences in JSON](examples/comparison.json) · [Route optimization with MCP, Codex and Claude Code](https://routing.figgoapp.com/route-optimization-mcp)
+
 ## Build a tool with Codex or Claude Code
 
 The clone already includes the skill. For an existing project, review [the skill and scripts](skills/figgo-routing) and run this command at the project root to install it for both clients.
