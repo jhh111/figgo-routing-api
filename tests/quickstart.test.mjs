@@ -18,6 +18,7 @@ test('The same skill and example are discoverable from both project directories'
       'scripts/preview.mjs',
       'scripts/plan.json',
       'scripts/quote.mjs',
+      'scripts/agent-start.mjs',
     ])
       assert.equal(
         readFileSync(folder + '/skills/figgo-routing/' + file, 'utf8'),
@@ -129,6 +130,7 @@ test('An agent can import the clients from a Node stdin script without running e
     input: `
       globalThis.fetch = () => { throw new Error('Unexpected request on import') };
       const {sample} = await import('./skills/figgo-routing/scripts/preview.mjs');
+      await import('./skills/figgo-routing/scripts/agent-start.mjs');
       const {quoteFictional} = await import('./skills/figgo-routing/scripts/quote.mjs');
       console.log(sample.orders.length, typeof quoteFictional);
     `,

@@ -50,6 +50,20 @@ Abre una sesión nueva. Puedes pedirle al agente que cree una herramienta para o
 
 Para instalar la [habilidad de Figgo](skills/figgo-routing/SKILL.md) de forma manual, copia la carpeta completa `skills/figgo-routing` dentro de `.agents/skills/` para Codex o `.claude/skills/` para Claude Code. Inicia otra sesión. También puedes [conectar el servidor MCP](README.md#build-a-tool-with-codex-or-claude-code).
 
+## Prueba la API sin cuenta
+
+Para probar turnos, capacidad o ventanas de entrega, revisa el [ejemplo de Node.js](skills/figgo-routing/scripts/agent-start.mjs) y ejecútalo en una máquina privada con Node.js 22 o posterior. Usa solo coordenadas ficticias y folios anónimos. No necesitas correo ni tarjeta.
+
+```sh
+node skills/figgo-routing/scripts/agent-start.mjs
+```
+
+El programa guarda una clave temporal en `~/.figgo-routing/sandbox` y la reutiliza. Primero valida el plan y luego reparte cinco pedidos entre dos conductores. La primera ejecución descuenta cinco pedidos. Si repites el mismo plan con el mismo identificador, el consumo adicional es cero. Para otro plan, importa `planFictional(plan, requestId)` y usa un identificador nuevo.
+
+- La prueba termina a las 72 horas o al consumir 500 pedidos. El máximo por cálculo es de 100 pedidos y 100 conductores. Hay [límites de cómputo y capacidad compartida](https://routing.figgoapp.com/guide.md#agent-onboarding).
+- Usa la clave temporal solo en `https://figgo-routing-sandbox.vercel.app`. Nunca la pegues en el chat ni la guardes en el código o en registros. No uses claves de cuenta en ese servidor.
+- Puedes iniciar una prueba por dirección IPv4 o bloque IPv6 /64 cada 30 días. Si la red comparte una dirección y ya se usó la prueba, usa la vista previa sin clave. Respeta las esperas. Al agotar la prueba, detente y pide al titular que continúe en [Mi cuenta](https://routing.figgoapp.com/#account). No hay renovación ni compras automáticas.
+
 ## Elige cómo planear el reparto
 
 - **Solo cantidades.** Con `balance_workload` puedes distribuir hasta 5,000 pedidos entre 50 conductores con porcentajes o límites. No envíes datos personales.

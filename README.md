@@ -69,6 +69,20 @@ codex mcp add figgo-routing --url https://routing.figgoapp.com/mcp
 claude mcp add --transport http figgo-routing https://routing.figgoapp.com/mcp
 ```
 
+## Try the route optimization API without an account
+
+For a prototype with shifts, capacity or delivery windows, run the [Node.js starter](skills/figgo-routing/scripts/agent-start.mjs) in a private development environment with Node.js 22 or later. Use fictional coordinates and anonymous order IDs only. No email, payment method or permanent account is required.
+
+```sh
+node skills/figgo-routing/scripts/agent-start.mjs
+```
+
+The starter obtains one trial key, stores it outside the project in `~/.figgo-routing/sandbox` and reuses it. It checks the quote and solves five fictional orders with loads of three and two. The first success uses five free orders. Repeating the same plan with the same request ID uses zero additional orders. Import `planFictional(plan, requestId)` for new examples. Use a fresh opaque ID when the plan changes.
+
+- Up to 72 hours or 500 orders once, with up to 100 orders and 100 drivers per plan. Shared capacity and [compute limits](https://routing.figgoapp.com/guide.md#agent-onboarding) apply.
+- Use the temporary credential only on `https://figgo-routing-sandbox.vercel.app`. Keep it out of chat, logs, version control and client-side code. Never send an account key to this service.
+- One trial per IPv4 address or IPv6 /64 every 30 days. On a shared network, use the keyless preview if signup is unavailable. Respect retry delays. At expiry or exhaustion, stop and ask the owner to continue in [Account](https://routing.figgoapp.com/#account). No automatic renewal or paid fallback.
+
 ## Which interface fits my application?
 
 | Need | Interface | Limits and result |
@@ -94,6 +108,6 @@ The [quote example](skills/figgo-routing/scripts/quote.mjs) uses `X-Figgo-Mode: 
 
 - **How much is free?** An account has 500 free credits per UTC calendar month. A new successful standard plan costs one credit per order. Replanning counts again. An identical replay with the same ID costs zero additional credits. [Pricing and Live shifts](https://routing.figgoapp.com/guide.md#pricing-retries-and-errors)
 - **What happens at the limit?** On HTTP 402, stop and check `details.action`. Reduce an oversized batch or ask the owner to review the allowance. Never rotate accounts, switch to a paid key or initiate a purchase automatically. On 429, respect `Retry-After`.
-- **Can an agent start without me?** The public preview works without signup. Account access requires an owner. The agent skill cannot grant itself account or billing access.
+- **Can an agent start without me?** Both the keyless preview and the temporary fictional trial work without owner signup. Permanent account access requires an owner. The agent skill cannot grant itself account or billing access.
 
 Run `node --test` to check the sample and client behavior offline. For a live test, run either preview command above. The hosted service and its implementation remain separate from these examples.
