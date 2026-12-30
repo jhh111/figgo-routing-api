@@ -10,6 +10,8 @@
 - [Five fictional orders with a 60/40 split](https://github.com/jhh111/figgo-routing-api/blob/main/skills/figgo-routing/scripts/plan.json)
 - [Expected sample response](https://github.com/jhh111/figgo-routing-api/blob/main/examples/result.json)
 - [Optimización de rutas de reparto en español](https://github.com/jhh111/figgo-routing-api/blob/main/README.es.md)
+- [Temporary API for fictional plans without owner signup](https://github.com/jhh111/figgo-routing-api/blob/main/skills/figgo-routing/scripts/agent-start.mjs). Up to 72 hours or 500 orders once. Reuse the temporary key only at https://figgo-routing-sandbox.vercel.app. Stop at expiry or quota.
+
 - [API contract](https://routing.figgoapp.com/openapi.json)
 - [Owner approval, retries and usage](https://routing.figgoapp.com/guide.md)
 - [MCP and SDK documentation](https://routing.figgoapp.com/developers.html)
