@@ -1,0 +1,45 @@
+{
+  "model": "straight-line-v1",
+  "notice": "Sample plan only. Straight-line km, no roads, navigation, traffic or dispatch. Order numbers start at 1.",
+  "distanceKm": 4.448,
+  "routes": [
+    {
+      "driver": "1",
+      "orders": 3,
+      "distanceKm": 3.336,
+      "visits": [
+        {
+          "order": "1",
+          "kind": "pickup"
+        },
+        {
+          "order": "1",
+          "kind": "delivery"
+        },
+        {
+          "order": "2",
+          "kind": "delivery"
+        },
+        {
+          "order": "3",
+          "kind": "delivery"
+        }
+      ]
+    },
+    {
+      "driver": "2",
+      "orders": 2,
+      "distanceKm": 1.112,
+      "visits": [
+        {
+          "order": "5",
+          "kind": "delivery"
+        },
+        {
+          "order": "4",
+          "kind": "delivery"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.env
+.env.*
+*.local
+*.key
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
